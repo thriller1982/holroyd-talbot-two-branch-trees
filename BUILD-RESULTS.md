@@ -1,0 +1,6 @@
+# Verification status · v1.0.0
+
+- Revised the two-hub exchange and inverse decoding, the comparison of both complete bridge sweeps on a single support, and the final reduction to the largest actual star. Corrected the adjacent-hub counting formula, same-side denominator, and rank-six binomial transcription.
+- New bounded checks: 6,340 scalar corner inequalities; all pure-two residual interval indices; a critical physical instance at 13 surviving middle positions; the short boards with four through eight internal bridge vertices. See [local checks](manuscript/LOCAL-MATH-REPLAY.md).
+- Carried-forward evidence: the prior scanner records 1,460,296 accepted ranges and 29,604,442 ranks. Its 1,884 corner bands cover the other 5,160 ranks of that residual domain and are partitioned by 1,886 archived witnesses. The rank-five/six and early shape inputs are indexed in the manuscript. Some inputs are taken from existing certificates and logs; no full combined replay is claimed for v1. A complete replay is deferred to v2.
+- Run the new bounded controls with `node --max-old-space-size=96 tools/verify-revision.cjs`. For historical certificate checkers use the proof ledger. Use a disposable working copy for scripts that write files. This is not a Lean or Palomar result.

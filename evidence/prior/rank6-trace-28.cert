@@ -1,0 +1,83 @@
+N=28 n=9, trees=0, unresolved=0
+T 28 10 28344 557 2 2 2 2 2 2 2 2 2
+B 341
+B 677
+C 0
+C 0
+B 682
+B 661
+C 0
+F 3626
+B 1354
+C 0
+C 0
+B 1354
+F 3409
+F 3626
+B 1685
+C 0
+C 0
+B 2346
+C 0
+C 0
+E
+T 28 10 27872 557 3 2 2 2 2 2 2 2 2
+B 341
+B 677
+C 0
+C 0
+B 682
+B 661
+C 0
+F 3626
+B 1354
+C 0
+C 0
+B 1354
+F 3409
+F 3626
+B 1685
+C 0
+C 0
+B 2346
+C 0
+C 0
+E
+T 28 10 27637 557 4 2 2 2 2 2 2 2 2
+B 341
+B 677
+C 0
+F 3409
+B 1354
+C 0
+C 0
+B 682
+B 661
+C 0
+F 3626
+B 1354
+C 0
+C 0
+B 1354
+F 3409
+F 3626
+B 1685
+C 0
+C 0
+B 2346
+F 3114
+B 1705
+C 0
+C 0
+C 0
+E
+N=28 n=10, trees=3, unresolved=0
+N=28 n=11, trees=0, unresolved=0
+N=28 n=12, trees=0, unresolved=0
+N=28 n=13, trees=0, unresolved=0
+N=28 n=14, trees=0, unresolved=0
+N=28 n=15, trees=0, unresolved=0
+N=28 n=16, trees=0, unresolved=0
+N=28 n=17, trees=0, unresolved=0
+N=28 n=18, trees=0, unresolved=0
+N=28 nodes=66 color=29 pair=0 sum=0 unresolved=0
