@@ -1,5 +1,16 @@
 # Mixed two/four arms: a real-bridge, simultaneous-rank corridor
 
+Assume \(n\ge1\) internal bridge vertices throughout this corridor.
+When \(n=1\) the two endpoint bits coincide. The adjacent-hub
+case \(n=0\) was disposed of in CHECKPOINT §14. For clarity,
+at \(n=0\) write the two side factors at endpoint bit zero
+as \(U_i+H_i\), with \(H_i\) the hub-selected summand including
+its factor of \(x\). The joint factor is
+\((U_1+H_1)(U_2+H_2)-H_1H_2\), since the hubs are adjacent.
+For sides (2,4) and (2,2) with the marked leaves forbidden,
+the degree-two coefficient is 36. The uncorrected 37 counts
+the hub pair once.
+
 For a double-fork tree with \(m\) actual arms of length two or
 four, with \(v\ge1\) four-edge arms, define
 \[

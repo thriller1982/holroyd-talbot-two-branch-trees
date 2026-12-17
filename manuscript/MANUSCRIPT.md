@@ -1,6 +1,6 @@
 # Two-branch-vertex trees and the non-strict Holroyd–Talbot bound
 
-**Version 1 research preprint.** Proposition statements below distinguish the local proof arguments from numerical and earlier geometric inputs that still require complete independent replay or review against the archived evidence. Some branches use existing certificates and logs; complete replay is deferred to v2. No claim of Lean verification or peer review.
+**Research preprint v1.1.0 · 12 December 2026 · thriller1982.** This computer-assisted proof uses the supporting files in this release. The corrected bridge calculation appears in [§F](01-REAL-EXCHANGES.md) and CHECKPOINT §17. See the [verification record](../BUILD-RESULTS.md) for the scope of the replays. No peer review or formal verification is claimed.
 
 ## 1. Statement
 

@@ -1,6 +1,6 @@
 # Literature boundary for the two-branch preprint
 
-This is a focused pre-release boundary check on 2026-12-10, not a proof of absolute priority.
+The scope comparison was revisited on 12 December 2026. It carries no claim of priority.
 
 - Holroyd–Talbot, [Graphs with the Erdős–Ko–Rado property](https://arxiv.org/abs/math/0307073), formulates the conjecture using the smallest size of a maximal independent set. Our proposed result concerns the non-strict inequality, not uniqueness of extremizers.
 - Hurlbert–Kamat, [On intersecting families of independent sets in trees](https://arxiv.org/abs/1610.08153v3), §3, studies locations of maximum stars in trees with two split vertices, especially pendant trees. Bounding or locating the largest star does not bound an arbitrary intersecting family. Their spider star ordering is relevant to the two-arm comparison, which is not presented as a stand-alone priority claim here.

@@ -1,0 +1,121 @@
+domain / existing-log agreement / witness index: {
+  sh: 1461264,
+  rk: 29609602,
+  scanner: 1460296,
+  scanr: 29604442,
+  scans: 1884,
+  scr: 5160,
+  term: 42,
+  bundle: 1882,
+  plain: 4
+}
+Scope: interval arithmetic and rank partition only, not a replay of scanner decisions or of Hall weights.
+High-rank D=5 corner rational checks: 6340 max upwards at 10^-6: 3290650 shape [ 40, 2, 18 ]
+Adjacent hub rank-2 negative control: 21 actual, 22 uncorrected; rank-6 binomial transcription fixed.
+Critical physical case: {
+  M: '394984',
+  V: '397018',
+  J: '83318',
+  E: '2034',
+  minDebit: '56160',
+  monotonicityComparisons: 5733,
+  survivingPoints: 13
+}
+Recent literature control T(5,5), one bridge point, legal rank 5: { mu: 11, centre: '3360', leafMax: '3270', actualMax: '3360' }
+n=4: verified 28 maximal intersecting families with 4 star copies
+n=5: verified 105 maximal intersecting families with 8 star copies
+n=6: verified 364 maximal intersecting families with 8 star copies
+n=7: verified 3724 maximal intersecting families with 8 star copies
+n=8: verified 30324 maximal intersecting families (23502 profiles) with at most 5 star copies
+checked 1886 rank intervals 5160 layers
+All exact low-rank local-flow scalar and backup constraints passed.
+exact scalar cases: 6340 ; maximum: (Fraction(12306560410220574557001729362092883968, 3739857967980022272012796801757367123), (40, 2, 18)) 3.29064914111367
+possible D=5 invariants: [(9, 19, 2, 12), (9, 20, 0, 12), (10, 21, 1, 13), (11, 23, 0, 14)]
+Low-order classes: [(19, 1), (20, 2), (21, 6), (22, 12), (23, 27), (24, 49)]
+Explicit independent domination witnesses of size at most nine: [(19, 1), (20, 2), (21, 6), (22, 12), (23, 27), (24, 47)]
+Only survivors: [(24, 10, (2, 2), (2, 2, 2, 2), 10), (24, 10, (2, 2, 2), (2, 2, 2), 10)]
+Diversity/forest surplus arithmetic and independent tripod controls passed.
+Verified arithmetic and 1891 actual cover geometries; 34 independently enumerated forbidden layers.
+Verified 32968 forbidden-six-set incidence cases, both prefix bounds, and 96152 geometric four-covers (1 with the deficit boundary).
+cover edge=None: bound; a,b,c = (53115, 8966, 8966, 8966)
+cover edge=(0, 1): bound; a,b,c = (51302, 14950, 8966, 8966)
+cover edge=(0, 2): bound; a,b,c = (51302, 14950, 8966, 8966)
+cover edge=(0, 3): bound; a,b,c = (51302, 14950, 8966, 8966)
+cover edge=(1, 2): bound; a,b,c = (52840, 14950, 8966, 8966)
+cover edge=(1, 3): bound; a,b,c = (52840, 14950, 8966, 8966)
+cover edge=(2, 3): bound; a,b,c = (52840, 14950, 8966, 8966)
+1520078 integer profiles; max 53115 < 53130
+24 0 [] None None two-cover bounds proved/inconclusive [0, 0]
+25 0 [] None None two-cover bounds proved/inconclusive [0, 0]
+26 0 [] None None two-cover bounds proved/inconclusive [0, 0]
+27 0 [] None None two-cover bounds proved/inconclusive [0, 0]
+28 3 [(10, 3)] 27637 28344 two-cover bounds proved/inconclusive [120, 1014]
+29 29 [(9, 11), (10, 9), (11, 7), (13, 2)] 34783 36715 two-cover bounds proved/inconclusive [4481, 7293]
+30 136 [(9, 47), (10, 39), (11, 26), (12, 10), (13, 7), (14, 5), (16, 2)] 43247 46229 two-cover bounds proved/inconclusive [58573, 587]
+31 469 [(9, 167), (10, 108), (11, 91), (12, 37), (13, 30), (14, 19), (15, 7), (16, 5), (17, 4), (19, 1)] 53742 58072 two-cover bounds proved/inconclusive [0, 0]
+N=28, n_filter=0, trees=3, caps=[0, 29, 11, 26], nodes=66
+N=29, n_filter=0, trees=29, caps=[0, 302, 111, 273], nodes=686
+N=30, n_filter=0, trees=136, caps=[0, 1691, 509, 1555], nodes=3755
+centered 0 16234
+centered 1 18396
+9 167 52476
+10 108 52457
+11 91 52110
+12 37 52110
+13 30 51967
+14 19 51847
+15 7 51378
+16 5 50369
+17 4 49999
+18 0 0
+19 1 48750
+20 0 0
+21 0 0
+{ graphs: 469, tested: 6324465, peak: 52476 }
+ranges 2048 coefficients 3471 zero excess 0 exact-pair calls 5 saved 5 failed 0
+(10069704, 17539458, 9, 40, 10, (6, 0, 0), (6, 0, 1), 135)
+actual residual rank/order/length profiles: 50872
+true gap and bridge comparisons: 50872
+normalized finite state-envelope inequalities: 30580
+dense rank and order ratio boxes: 165
+simple normalized conditional deletion inequalities: 1094
+two lowest ranks, joint raw order-ratio slabs: 5
+actual two chunk reinsertion polynomial comparisons: 27
+literal near-end exact terminal monotonic comparisons: 17469
+all three middle marks on the actual nine-point bridge: 3
+actual both-virtual-absent pair counts: 45
+{ sidePolynomials: 7068, total: 4984752, vEqualsOne: 26448 }
+inward-visible-bridge-amplification
+exact finite state-deletion coefficient envelope: 11047
+uniform density and rank/arm ratio bands: 39
+actual independent bad-bridge candidate floors: 1828
+positive bridge-amplified physical backup rows: 867
+real common target ledger: 303980
+exact genuine h/N even-arm endpoint counts: 498
+inward-marked-arm-polynomial
+state-specific finite deletion inequalities: 2788
+strict uniform small-rank density conditions: 24
+simple normalized conditional deletion inequalities: 167
+actual two chunk reinsertion polynomial comparisons: 30
+literal near-end exact terminal monotonic comparisons: 20646
+all three middle marks on the actual nine-point bridge: 4
+actual both-virtual-absent pair counts: 75
+two-four-sparse-bands
+mixed uniform sparse-box pair and actual reserve inequalities: 75
+pure uniform sparse-box pair and actual reserve inequalities: 44
+true exact sparse terminal equalities and monotonicities: 17469
+small physical bridge rows: 11
+pure-two-literal-balanced
+13456 actual arm coefficient profiles; 346024 exact increments; all 57 bridge cutoffs
+pure-two-physical-bundles
+46538 physical bad-pair patterns, 14575 private-neighbor controls, 33363 switched predecessors
+104860 literal three-segment coefficient envelopes
+pure-two-partition-audit
+coefficient ranges accepted: 1460296
+coefficient ranks accepted: 29604442
+bundle ranges exported: 1884
+bundle ranks exported: 5160
+terminal fallback exported: 42
+bundle witness intervals: 1882
+old witness intervals: 4
+independent exact sampled corridor controls: 2080

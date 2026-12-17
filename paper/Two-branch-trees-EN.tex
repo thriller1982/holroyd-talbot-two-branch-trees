@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\setmainfont{Cambria}
+\setsansfont{Arial}
+\linespread{1.09}
+\definecolor{ink}{HTML}{174D62}
+\usepackage[unicode,colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two-branch-vertex trees and the non-strict Holroyd-Talbot bound},pdfauthor={thriller1982}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}HOLROYD--TALBOT\quad / \quad TWO BRANCH VERTICES}
+\fancyhead[R]{\small\sffamily\color{ink}v1.1.0\enspace / \enspace EN}
+\fancyfoot[L]{\small\sffamily\href{https://doi.org/10.6084/m9.figshare.35275720}{doi.org/10.6084/m9.figshare.35275720}}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\sffamily\small\color{ink} COMBINATORICS \quad / \quad RESEARCH PREPRINT \quad / \quad 12 DEC 2026}\par\vspace{9pt}
+{\LARGE\bfseries Two-branch-vertex trees and the\\ non-strict Holroyd--Talbot bound}\par
+\vspace{7pt}{\large thriller1982}\quad\href{https://orcid.org/0009-0005-9968-512X}{\small 0009-0005-9968-512X}
+\end{center}
+\textbf{Abstract.} We give a computer-assisted proof of the star bound for every tree with exactly two branch vertices. We use weighted traces of independent sets, reversible substitutions on paths and a two-ended sweep of the bridge. Two auxiliary labels may have larger marginals than every vertex. A bound on the growth of their occupied marginals allows us to remove this excess at the last step. The accompanying proof supplements and finite certificates form part of the proof.\par
+\section{Statement and scope}
+Let \(u,x_1,\ldots,x_n,v\) be the path between the only two vertices of degree at least three in a finite simple tree \(T\). The path has \(n+1\) edges, including the case \(n=0\). At each hub there are at least two pendant paths of arbitrary positive integral lengths. Write \(\mathcal I_r(T)\) for its independent \(r\)-sets and \(\mu(T)\) for the minimum cardinality of a maximal independent set.\par
+\textbf{Theorem.} If \(1\le r\le\lfloor\mu(T)/2\rfloor\) and \(\mathcal F\subseteq\mathcal I_r(T)\) is pairwise intersecting, then\par
+\[ |\mathcal F|\le M:=\max_{p\in V(T)}|\{A\in\mathcal I_r(T):p\in A\}|. \]
+The rank \(2r=\mu(T)\) is included. Equality is attainable by a largest star. We do not claim uniqueness. For example, with five two-edge arms at each hub and a single internal bridge vertex, \(\mu=11\). At rank five the bridge star has 3,360 members and the largest leaf star has 3,270. This example also explains why the locations of large stars and the size of an arbitrary intersecting family require separate arguments.\par
+\textbf{Reading the proof.} Sections 2--4 give the reductions and the corrected endpoint argument. Sections 5--8 give the remaining sweep, terminal comparison and replay. Chapters 01--06 of the supplement give the detailed maps, bounds and dependencies. All citations to the checkpoint refer to this edition.\par
+\newpage
+\section{Path budgets and exact traces}
+Let \(G=T-\{u,v\}\). For a union \(H\) of paths of orders \(d\) put \(\Lambda(H)=\sum_d(d-\lfloor d/3\rfloor)\). An independent \(D\) leaves at least \(\Lambda(H)-2|D|\) points individually addable. On a path with \(k\) selected points the closed neighbourhood covers at most \(\min(d,3k)\le\lfloor d/3\rfloor+2k\) positions.\par
+For arm lengths \(\ell\) put \(U=\sum_\ell\lceil(\ell-1)/3\rceil\) and let \(E_1\) count lengths congruent to 1 modulo 3. Write \(E_u,E_v\) for the side counts. Then\par
+\[\Lambda(G)=2U+E_1+n-\lfloor n/3\rfloor\ge 4r-2.\]
+Indeed maximal independent sets are independent dominating sets. A path of order \(d\) needs \(\lceil d/3\rceil\) points by covering successive triples. For \(n=0\) choosing one hub gives \(\mu\le U+1+\min(E_u,E_v)\). For \(n\ge1\) choosing both gives \(\mu\le U+2+\lceil\max(0,n-2)/3\rceil\). Comparing with \(2\mu-2\) leaves two cases. If \(n=3k,E_1\le1\), select a hub leaving no exceptional arm on the other side and dominate the surviving \(3k-1\) points with \(k\) points including the far endpoint. If \(n=3k+1,E_1=0\), take \(x_1,x_4,\ldots,x_{3k+1}\) and neither hub. Both give \(\mu\le U+k+1\).\par
+\subsection*{The exchange principle}\par
+A trace records exactly the currently visible labels used by an object. Its weight counts all original independent sets realizing it. As long as traces intersect, saturating their fibres preserves intersection. To erase \(y\), first shift it to a replacement \(b\) whenever the new trace is missing and the map on realizations is injective. A new disjoint pair would have one unmoved member whose replacement was already present, giving an old disjoint pair.\par
+An unmoved trace that meets the moving source only at \(y\) must itself lack \(b\) to miss the image. Its own shift is present by stability. This also rules out a singleton \(y\) at a stable step.\par
+After stabilization join traces meeting only at \(y\). Each edge has exactly one endpoint containing \(b\), so the graph is bipartite. In a component fix the heavier part of mass \(W\) and a bad neighbour for each source. New objects retain the source labels except \(y\), omit \(y\), and avoid that neighbour. Delete the lighter part. The new traces intersect one another and every surviving trace. If each source sends at least \(\gamma\) units and each target receives at most one, at least \(\gamma W\) distinct missing objects can be added. This argument counts objects, even when a label changes its physical representative.\par
+\newpage
+\section{Removing hubs and arm labels}
+On arms of length two or at least four, shift the penultimate point towards the leaf before hiding the former. On arms of length at least three, shift position two towards position one when the hub is absent. The near label uses position one with the hub absent and position two otherwise. If two objects lose their only common position two, an unmoved object in the hub-absent state has its shifted copy in the old support, giving a disjoint pair. Dropping a selected hub now moves selected second points on these longer arms to first points. This is reversible, since first points were blocked.\par
+\textbf{Hubs.} Erase the side with more arms first, breaking ties arbitrarily. With the other hub absent the path bound after one deletion and at most \(r-1\) prohibitions gives \(r+1\) fills against at most \(r\) inverse choices. With it present try a hidden mark on the near side. If every mark is blocked, each arm supplies a distinct blocker. For \(p\ge q\) arms on the two sides, this gives \(p\le r-2\), at least \(r+2-q\) choices and at most \(\max(2,r-1-p)\) inverses. A unique inserted mark identifies its own inverse. If this side has a one-edge leaf, stability toward that leaf precludes a bad edge altogether.\par
+At the second hub distinguish whether the hidden hub is actually selected. Adjacent hubs cannot both occur. For \(n=1\) reserve the unique bridge point for double deletion. For \(n\ge2\) the two endpoints differ. Chapter 01D gives the separate ordinary and two-mark maps. An arm mark is decoded from the actual second position or the simultaneous first and third positions on a longer arm. On a two-edge arm only the empty arm can supply its first position. These tests do not use an erased hub label.\par
+\textbf{Choice of a leaf.} Erase interior, near and unwanted far labels in that order. Keep all one-edge leaves on a side having them. Otherwise prefer a shortest odd arm, or a longest even arm if all lengths are even. Indeed with \(P_i\) the path polynomial and \(P_{-1}=P_0=1\), for \(2\le a<b\),\par
+\[P_{a-2}P_{b-1}-P_{a-1}P_{b-2}=(-1)^{a-1}x^aP_{b-a-2}.\]
+The recurrence \(P_i=P_{i-1}+xP_{i-2}\) proves the identity by descent. The hub-selected term reverses the sign after paying for the hub. The remaining factor is the difference of the other completions without and with that hub, coefficientwise nonnegative by deleting the hub. Chapter 04 gives the underlying substitutions.\par
+\newpage
+\section{The shortened bridge}
+Orient a one-edge leaf at \(u\). Erase \(y=x_j\) from left to right. To shift to a missing short leaf, simply exchange if \(u\) is absent. Otherwise delete \(u,y\), slide selected points of \([2,j-2]\) left, and insert \(w=x_{j-1}\) and the leaf. Presence of \(w\) distinguishes these maps. For \(j\ge3\) put \(z=x_{j-2}\), with no \(z\) for \(j=2\). For \(j=1,n\ge3\) take \(w=x_2,z=x_3\). States \(01,11\) retain \(v\), with the first bit recording \(u\).\par
+\textbf{Combined deficit lemma.} Suppose \(n\ge3\). On the shortened path of order \(n-1\), let \(D\) remain after deleting \(y\) (for \(11\) also delete \(u\), slide and insert \(w\)). Put \(q=\lfloor n/3\rfloor,d=|D|,B=n-q-2d\). Let \(F\) count individually addable positions before charging the bad neighbour. Put \(e=1\) if the \(01\) rule forbids a newly addable \(z\), and \(e=0\) otherwise. Then\par
+\[ F-e\ge B-1,\qquad F-e<B\quad\Longrightarrow\quad x_{n-1}\notin D. \]
+\textit{Proof.} If \(e=0\), the shortened path bound gives \(F\ge B-1\). If the last point is occupied, \(F\ge n-3d\), which reaches \(B\) when \(d\le q\). Otherwise \(d>q\) gives \(B\le0\). For \(e=1\), each of \(y,w,z\) is addable. When \(d\ge q\), \(F-1\ge2\ge B\). When \(d<q\),\par
+\[ F-1\ge n-2-3d=B+q-d-2\ge B-1.\]
+An occupied last point improves the last estimate by one, since its closed neighbourhood has size at most two. \(\square\)\par
+The distinction between the two budgets is essential. A surplus relative to \(\Lambda(P_{n-1})-2d\) may disappear relative to \(B\). In particular the extra prohibition and the endpoint loss must be charged together before choosing a mark.\par
+A deficit now frees \(x_n\) on dropping \(v\). If the bad neighbour forbids it, that exclusion was automatic with \(v\) held. Otherwise count one identifiable mark. For \(j\ge2\), \(j\le n-1\) implies \(w\) lies at or before \(x_{n-2}\). For \(j=1,n\ge4\), \(x_2\) is also safe. For \(j=1,n=3\), \(z\) is blocked and both path budgets equal two. Chapter 01F treats \(n=1,2\) separately.\par
+\textbf{Sharpness.} For \(n=10\) and sides \((1,1,2,2,2),(2,2,2)\), \(\mu=10\). Delete \(x_3\) from \(\{v,x_3,b_1,x_5,x_8\}\), where \(b_1\) is a short leaf. The three positions \(x_1,x_2,x_3\) give \(F=B=3\). Forbidding \(x_1\) costs one. Dropping \(v\) allows \(x_2,x_{10}\) together.\par
+\newpage
+\section{Capacities and the remaining cases}
+On a bad edge the short leaves chosen on the two traces are complementary by stability. Thus the heavy side in a component has a fixed set of \(p\) such leaves. Write \(t=r-p\). After dropping \(u\) if needed, the \(00,10\) rows send \(1/t,1/(t+1)\) per fill. Forbid a new \(z\) in \(00\). A target containing \(z\) has reserve \(1/t\). One containing \(w\) has at most one \(00\) inverse and \(t-1\) inverses from \(10\), leaving\par
+\[ h=1-\frac1t-\frac{t-1}{t+1}=\frac{t-1}{t(t+1)}.\]
+The \(00\) row inserting \(w\) has a unique inverse because \(y\) originally excluded it. A \(10\) inverse cannot erase any of the fixed leaves or the compulsory \(w\). The ban on adding \(z\) means that when it occurs in a \(00\) target it too is unavailable for inversion.\par
+Count \(\beta\) usable marks including the correction of Section 4. The \(01,11\) rows with \(v\) held have at least \(r+2-\beta,r+3-\beta\) fills, each charged \(1/(t-1)\). Drop \(v\) for extra targets. With \(z\) in \(01\) use two marks at rate \(1/t\). Without \(z\) use \(w\) and one mark at rate \(h\). In \(11\) the base already has \(w\), so add two marks at rate \(h\). Their numbers and \(w,z\) decode the source. The two-mark cases have \(t\ge3\) and use\par
+\[\binom{\beta}2/t\ge(\beta-3)_+/(t-1),\qquad h\binom{\beta}2\ge(\beta-4)_+/(t-1).\]
+Without \(z\) in \(01\), \(w\) itself is an ordinary fill, so the missing mass is at most \(\min(t-2,(\beta-3)_+)/(t-1)\le\beta h\), splitting at \(\beta=t\). This proves the necessary capacity bound. The short-leaf conclusion uses the two-side trace comparison in Checkpoint Sections 12 and 17.\par
+\textbf{Ordered reduction.} Chapter 03, Section 1 gives the exact statement used at each exit. Remove ranks at most four, adjacent hubs, one-edge arms and \(n\le8\), then ranks five and six. Next remove \(r_*=\lfloor\mu/2\rfloor\ge n+3\), an odd arm or an arm longer than \(n\). The visible-bridge estimate treats \(m\ge61\) arms. Polynomial reinsertion and statewise bounds treat lengths at least six and then length four. Each step uses only cases still present. The remaining arms have length two.\par
+With adjacent hubs and side polynomials \(U_i+H_i\) split by hub absence and presence, subtract \(H_1H_2\) from the product. For sides \((2,4),(2,2)\) with the longest marked leaf on each side forbidden, this corrects the rank-two count from 37 to 36. If \(n=1\) the endpoint bits instead coincide.\par
+\newpage
+\section{A sweep with two auxiliary labels}
+Write \(m=a+b\) for the number of two-edge arms, \(2\le a\le b\). Each arm needs one dominator and each selected hub saves at most one bridge dominator. Taking all first arm positions and a minimum independent dominating set on the bridge gives \(\mu=m+\lceil n/3\rceil\). After the literal, sparse and long-bridge inequalities in Chapter 03, the remaining ranks are exactly\par
+\begin{align*}
+L&=\max\{7,\lceil2m/3\rceil+1,\lfloor 2(2m+n)/13\rfloor+1\}\le r,\\
+r&\le H=\min\{r_*,7m-1\},\quad 4\le m\le60,\quad r_*\le n+2 .
+\end{align*}
+These constraints imply \(n\ge13\) and \(2n<87m\). Keep one leaf per side and the actual endpoints. The left flag represents \(x_2\) if \(x_1\) is absent and \(x_3\) otherwise. Reflect at the right. Before forming the flag, stabilize \(x_3\to x_2\) when \(x_1\) is absent. The same missing-image argument as in Section 3 preserves intersection. For the leftmost remaining middle position \(x_i\), let the flag represent \(x_f\). To replace \(x_i\) by a missing flag, shift selected positions of \([f+1,i-2]\) right one place and insert \(x_f\) after deleting \(x_i\). Reverse on \([f+2,i-1]\). All shifted positions are hidden.\par
+\textbf{Marginals.} Let \(A=1+2x,C=1+x\). For hub state \(S\) of size \(s\), take \(W_S=A^{m-d_S}C^{d_S}\), where \(d_S\) arms have a selected hub. The weight of either flag and the weight of both are\par
+\[ V=\sum_S[x^{r-1-s}]W_SP_{n-2-s},\qquad
+J=\sum_S[x^{r-2-s}]W_SP_{n-4-s}.\]
+This follows from \(xP_{h-3}+x^2P_{h-4}=xP_{h-2}\) for an available end of length \(h\ge4\), and direct counting for shorter ends. Put \(G_i=mP_2\sqcup P_{n-i}\) here with paths interpreted as graphs. Write \(I_k(G)\) for the count of independent \(k\)-sets. Chapter 02B gives the initial missing mass \(D\) as a lower bound, and the common-source overlap \(\bar P\) as an upper bound,\par
+\begin{align*}
+D&=I_{r-2}(G_6)+I_{r-3}(G_9)+I_{r-4}(G_{11}),\\
+\bar P&=\sum_S[x^{r-2-s}]W_SP_1P_{n-8-s}.
+\end{align*}
+Three disjoint prefix classes give \(D\) by matching disjoint tails. The overlap bound fixes two middle positions with neither flag and separates the remaining path components. It concerns one family before either sweep.\par
+\newpage
+\section{Local gains and a common quota}
+Fix the hub state, leaf bits and the \(j\ge1\) actual bridge selections of a source. Deleting the sweep point frees at least \(n-s-3(j-1)\) positions. There are at most \(r\) prohibitions. Pairing consecutive free positions in at most \(j\) components gives a second bound, allowing two changes of flag mode. The number of legal replacements is at least\par
+\[\beta=\max\{0,n-s-3(j-1)-r,\lceil(n-s-4(j-1)-5)/2\rceil\}.\]
+At least \((3-j)_+\) immediate neighbours are private replacements. Such a target identifies the inserted neighbour since the original set contained the sweep point. An arm replacement fixes the remaining bridge, keeps both leaf bits, and can drop hubs. The completion count for a bucket is an actual coefficient of a product of factors \(1+2x\) and \(1+x\). With \(j_+\) an upper bound on \(j\) in the bucket, set \(\pi=(3-j_+)_+\), evaluating \(\beta\) at \(H,j_+\). For ordinary rate \(z\) and arm rates \(y\), the source and target checks are\par
+\[\pi+(\beta-\pi)_+z+\sum y\ge\gamma>1,\qquad
+j_+zW_{\rm tgt}+\sum yW_{\rm src}\le W_{\rm tgt}.\]
+Chapter 02C gives the indices and inverse counts. Chapter 06 supplies alternative uniform lower bounds. First run unrestricted shifts, positive exchanges and erasures to one middle point. Growth is integral and bounded. At fixed size, shifts reduce the number of occupied middle labels and erasures reduce the board. Section 8 with unadjusted weights gives the cap \(w\le\max(M,V)\) for any current family of size \(w\).\par
+Suppose \(w>M\). Put \(E=V-M>0,c=\gamma/(\gamma-1)\), \(Q=M-c(V-w)\). Require \(D>(c+1)E\) and \(2J+\bar P+(2c+1)E<V\). The first starts both occupied marginals \(a',b'\) below \(Q\). Test both whole shifts before applying either. If \(d'\) objects have both flags, the sum of batch sizes is at most\par
+\[w-a'-b'+d'+\bar P+2(J-d').\]
+Both unsafe would imply \(2Q-w<2J+\bar P\), contradicting \(2Q-w>V-(2c+1)E\). Use a safe shift. If empty, exchange or erase at that end. An exchange adding \(K\ge\gamma W\) while removing at most \(W\) has \(K\le c\Delta w\). The quota thus survives growth, including saturation.\par
+\newpage
+\section{The last comparison and reproducibility}
+The final board has two marked leaves, the two predecessors, both flags and one real middle position. For exact mask \(R\) and hub state \(S\), remove forbidden representatives and the closed neighbourhoods of selected vertices. Its completion weight is \(\sum_S I_{r-|R|-s}(H_S(R))\), with infeasible terms zero. Including a label only shrinks the remaining path forest \(H_S(R)\). For a nonempty mask Chapter 02E gives \(\alpha(H_S(R))\ge 2(r-|R|-s)-1\).\par
+Partition a path forest according to whether the second vertex of a path is taken. If absent, the first vertex is free. If present, fix it and delete its closed neighbourhood. Isolates are free. Each resulting Boolean interval with \(f\) fixed and \(t\) free points satisfies \(2f+t\ge\alpha(H)\) by induction. Binomial comparison gives \(I_k(H)\ge I_{k-1}(H)\) for \(2k-1\le\alpha(H)\). Thus the exact weights decrease under inclusion. Give the unused empty trace weight at least the maximum singleton weight.\par
+Extend the support once to a maximal intersecting family on the Boolean board. For its indicator \(g\) and one fixed order, Chang, Liu and Liu, Proposition 5.3, give nonnegative coefficients \(\lambda_i=4\sum_{\varnothing\ne A,\ \max A=i}\widehat g(A)^2\) summing to one. The weight of the family is bounded by the corresponding convex combination of star weights for every nonnegative decreasing weight. This proves the unadjusted cap.\par
+To see the numerical reserve directly, the check at \((a,b,n,r)=(2,5,19,7)\) gives \(M=394984,\ V=397018\) and \(E=2034\). Across all thirteen possible surviving positions the smallest tested singleton difference is \(56160\). For other parameters one must use the corresponding bound or recompute all positions.\par
+A common real label gives \(w\le M\). A common flag violates the quota if \(w>M\). Otherwise neither flag singleton is used. For each flag \(p\) and other bit \(b\), the reserve test is \(W(\{p\})-W(\{p,b\})\ge E\). Decrease just the two flag singletons by \(E\). This preserves monotonicity, nonnegativity and the weight of the original support. Both flag stars now weigh \(M\), and real stars are unchanged. Applying the same inequality to this aggregate weight gives \(w\le M\), a contradiction. \(\square\)\par
+\textbf{Finite part.} The residual domain has 1,461,264 reflected shapes and 29,609,602 shape--rank entries. The broad pass accounts for 29,604,442 entries. The other 5,160 occupy 1,884 intervals covered by 1,886 witness rows. The supplement specifies the range checks, physical inverses and reserve tests on which the computational conclusion depends.\par
+\newpage
+\section*{Proof supplements and references}
+The two language editions share the same formulas and proof structure. The ZIP accompanying this paper contains the following parts of the proof. The numbering refers to files in the manuscript directory.\par
+\begin{description}
+\item[01, 04] Actual exchanges, substitutions on arms, inverse recovery and the combined deficit lemma. See also Section 17 of the revised Checkpoint in the evidence directory.
+\item[02, 06] Prefix matchings, overlap bounds, Hall inequalities, endpoint cuts, singleton reserves and outward rounding.
+\item[03, 05] Ordered rank and shape reductions, named input proofs, coefficient tests and literature boundaries.
+\item[Replay] The verification record distinguishes the existing certificate readers from independent recomputations. The fixed-rank checks use the ordinary uniform-family result of Zhang only under its stated hypotheses, with the exceptional family treated separately.
+\end{description}
+\textbf{Context.} Hurlbert and Kamat investigate possible star centres. Frankl and Hurlbert give a sufficient sparse range. Eriksson studies a particular bridged family. The result here concerns arbitrary intersecting families for every admissible rank in the stated tree class. We make no claim of priority.\par
+\begingroup\small\raggedright
+\begin{enumerate}
+\item F. Holroyd and J. Talbot. Graphs with the Erd\H{o}s--Ko--Rado property. \href{https://arxiv.org/abs/math/0307073}{arXiv:math/0307073}.
+\item G. Hurlbert and V. Kamat. On intersecting families of independent sets in trees. \href{https://arxiv.org/abs/1610.08153v3}{arXiv:1610.08153v3}, \S3.
+\item P. Frankl and G. Hurlbert. On the Holroyd--Talbot conjecture for sparse graphs. \href{https://arxiv.org/abs/2207.01661v3}{arXiv:2207.01661v3}.
+\item F. Chang, H. Liu and M. Liu. A proof of Chv\'atal's conjecture via a sharp correlation inequality. \href{https://arxiv.org/abs/2609.19123v1}{arXiv:2609.19123v1}, Proposition 5.3.
+\item H. Zhang. Large maximal intersecting families with covering number three. \href{https://arxiv.org/abs/2611.00149v1}{arXiv:2611.00149v1}, Theorem 1.3.
+\item L. Eriksson. Casorati--Sharkovskii spider dominance and bridged phase transitions around the Holroyd--Talbot intersecting barrier. \href{https://airr.science/papers/ARR-2026-1S7684MS208AVTNJ/versions/v1/}{AIRR, version 1}, \S3.
+\end{enumerate}
+\endgroup
+\small Research preprint. AI tools assisted exploration, drafting and verification. No peer review or formal verification is claimed. Text and documentation are licensed under CC BY 4.0. Code is licensed under MIT.\par
+\end{document}

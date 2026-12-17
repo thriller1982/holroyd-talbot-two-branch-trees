@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\setmainfont{Cambria}
+\setsansfont{Arial}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{Microsoft YaHei}
+\linespread{1.30}
+\definecolor{ink}{HTML}{174D62}
+\usepackage[unicode,colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two-branch-vertex trees and the non-strict Holroyd-Talbot bound},pdfauthor={thriller1982}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}HOLROYD--TALBOT\quad / \quad TWO BRANCH VERTICES}
+\fancyhead[R]{\small\sffamily\color{ink}v1.1.0\enspace / \enspace ZH}
+\fancyfoot[L]{\small\sffamily\href{https://doi.org/10.6084/m9.figshare.35275720}{doi.org/10.6084/m9.figshare.35275720}}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\sffamily\small\color{ink} COMBINATORICS \quad / \quad RESEARCH PREPRINT \quad / \quad 12 DEC 2026}\par\vspace{9pt}
+{\LARGE\bfseries 双分叉点树的 Holroyd--Talbot 非严格星族上界}\par
+\vspace{7pt}{\large thriller1982}\quad\href{https://orcid.org/0009-0005-9968-512X}{\small 0009-0005-9968-512X}
+\end{center}
+\textbf{摘要}\quad 本文给出恰有两个分叉点的树在全部合法秩上的星族上界的计算机辅助证明。我们按独立集的迹赋权，沿路径作可逆替换，再从桥的两端逐步擦去标签。两个辅助标签的边际权可能超过每个真实顶点的星大小。我们控制族中这两个标签的占用量，在终局扣除超额。随附的分支证明和有限证书是证明的组成部分。\par
+\section{定理与范围}
+设有限简单树 \(T\) 恰有两个度至少为三的顶点。它们之间的路径为 \(u,x_1,\ldots,x_n,v\)，共有 \(n+1\) 条边，允许 \(n=0\)。两端各有至少两条挂臂，每条臂的边数为任意正整数。记 \(\mathcal I_r(T)\) 为独立 \(r\) 元集全体，记 \(\mu(T)\) 为极大独立集的最小基数。\par
+\textbf{定理}\quad 若 \(1\le r\le\lfloor\mu(T)/2\rfloor\)，且 \(\mathcal F\subseteq\mathcal I_r(T)\) 两两相交，则\par
+\[ |\mathcal F|\le M:=\max_{p\in V(T)}|\{A\in\mathcal I_r(T):p\in A\}|. \]
+定理包括 \(2r=\mu(T)\)。最大的星可取等号，本文不主张极值族唯一。例如两侧各五条二边臂且桥仅有一个内点时，\(\mu=11\)。秩五的桥内点星有 3,360 个成员，最大叶星只有 3,270 个。判断大星中心的位置与控制任意相交族的大小需要分别论证。\par
+\textbf{证明索引}\quad 第 2 至 4 节给出归约与修订的端点论证。第 5 至 8 节处理剩余的桥上扫描、终局比较和证书重放。补充材料第 01 至 06 章给出具体映射、估计和依赖关系。下文的检查点均指本版。\par
+\newpage
+\section{路径加点界与精确迹}
+令 \(G=T-\{u,v\}\)。对各分量为 \(d\) 点路径的路径并 \(H\)，令 \(\Lambda(H)=\sum_d(d-\lfloor d/3\rfloor)\)。独立集 \(D\) 至少有 \(\Lambda(H)-2|D|\) 个分别可加的点。事实上，在选了 \(k\) 点的路径上，闭邻域覆盖的位置数至多为 \(\min(d,3k)\le\lfloor d/3\rfloor+2k\)。\par
+设各臂长为 \(\ell\)，令 \(U=\sum_\ell\lceil(\ell-1)/3\rceil\)。令 \(E_1\) 计数模三余一的臂，分侧计数为 \(E_u,E_v\)。则\par
+\[\Lambda(G)=2U+E_1+n-\lfloor n/3\rfloor\ge 4r-2.\]
+极大独立集即独立支配集。对 \(d\) 点路径按连续三点分块，最小独立支配数为 \(\lceil d/3\rceil\)。当 \(n=0\)，选一个中心得 \(\mu\le U+1+\min(E_u,E_v)\)。当 \(n\ge1\)，选两个中心得 \(\mu\le U+2+\lceil\max(0,n-2)/3\rceil\)。与 \(2\mu-2\) 比较只余两种情况。若 \(n=3k,E_1\le1\)，选一个中心使对侧没有模三余一的臂，用含远端点的 \(k\) 点支配余下的 \(3k-1\) 点。若 \(n=3k+1,E_1=0\)，取 \(x_1,x_4,\ldots,x_{3k+1}\)，不取中心。两者都给出 \(\mu\le U+k+1\)。\par
+\subsection*{交换原理}\par
+迹精确记录一个对象所取的当前可见标签，权重为实现该迹的原图独立集数。只要各迹相交，补齐每个迹的全部实现便保持相交。为擦去 \(y\)，若换成 \(b\) 所得迹尚缺，且在实现之间有单射，就施行替换。若产生一对不交迹，其中未动者的替换迹必早已存在，从而原来就有一对不交迹。\par
+若未动迹与源只交于 \(y\) 且避开其像，则它必缺 \(b\)，因此它自己的替换迹已在支撑中。稳定时也不可能有单迹 \(y\)。\par
+稳定后，把仅交于 \(y\) 的两迹连边。每条边恰有一端含 \(b\)，故图二分。在一个分量内选总权为 \(W\) 的较重侧，并为各源指定一个坏邻。新对象保留源除 \(y\) 外的标签，缺 \(y\)，且避开指定坏邻。删去较轻侧后，各新迹彼此相交，也与每个保留迹相交。若各源至少送出 \(\gamma\) 单位而每个目标至多收到一单位，便可新增至少 \(\gamma W\) 个不同对象。即使标签的物理代表发生变化，计数单位仍是原图中的对象。\par
+\newpage
+\section{擦去中心与臂标签}
+对长度为二或至少为四的臂，先把倒数第二点向叶压缩，再隐藏倒数第二点。对长度至少为三的臂，在中心未选时将第二点向首点压缩。近端标签在中心未选时代表首点，已选时代表第二点。若两个对象丢掉唯一公共的第二点，未选中心而未移动的对象在旧支撑中已有替换副本，导致原来有不交对。删去已选中心时，把这些较长臂上已选的第二点移到首点。原先首点被封，故可逆。\par
+\textbf{中心。}先擦臂数较多的一侧，同数时任选。若对侧中心未选，删去一点并扣除至多 \(r-1\) 项禁止后，有至少 \(r+1\) 种补法，逆像至多 \(r\) 个。若已选，先试本侧的隐藏标记。若各标记均被封，每条臂各贡献一个不同的阻挡点。两侧臂数为 \(p\ge q\) 时，得到 \(p\le r-2\)，补法至少 \(r+2-q\) 种，逆像至多 \(\max(2,r-1-p)\) 个。成功插入的唯一标记能确定逆像。若本侧有一边臂，向其叶稳定后不会出现坏边。\par
+擦第二中心时区分已隐藏中心的实际状态。相邻中心不能同选。若 \(n=1\)，唯一桥点留给双删操作。若 \(n\ge2\)，两端点不同。补充材料 01D 分列普通映射和双标记映射。较长臂可由第二点或同时出现的首点与第三点识别标记。二边臂只有空臂可提供首点。解码不依赖已擦去的中心标签。\par
+\textbf{选叶。}依次擦去内部标签、近端标签和不需保留的远端标签。有一边臂的一侧保留全部一边臂叶。否则优先取最短奇臂，若全偶则取最长偶臂。记 \(P_i\) 为路径独立集多项式，取 \(P_{-1}=P_0=1\)。当 \(2\le a<b\) 时，\par
+\[P_{a-2}P_{b-1}-P_{a-1}P_{b-2}=(-1)^{a-1}x^aP_{b-a-2}.\]
+用递推式 \(P_i=P_{i-1}+xP_{i-2}\) 降阶即可证明。计入中心的权因子后，选中心项的符号反转。剩余因子是未选与已选该中心时其他完成多项式之差，删去中心的单射保证差逐项非负。替换细节见补充材料 04。\par
+\newpage
+\section{缩短的桥}
+令 \(u\) 侧有一边臂。从左至右擦 \(y=x_j\)。向一片未选短叶替换时，若未选 \(u\)，直接交换。否则删 \(u,y\)，把 \([2,j-2]\) 中已选点左移，再添 \(w=x_{j-1}\) 和短叶。由 \(w\) 的有无区分两映射。若 \(j\ge3\)，令 \(z=x_{j-2}\)，若 \(j=2\) 则无 \(z\)。若 \(j=1,n\ge3\)，取 \(w=x_2,z=x_3\)。状态 \(01,11\) 保留 \(v\)，首位记录 \(u\)。\par
+\textbf{合并缺额引理。}设 \(n\ge3\)。在缩短的 \(n-1\) 点路径上，记删 \(y\) 后的桥点集为 \(D\)（对 \(11\) 还需删 \(u\)、移位并补 \(w\)）。记 \(q=\lfloor n/3\rfloor,d=|D|,B=n-q-2d\)。用 \(F\) 计扣坏邻前分别可加的位置数。若 \(01\) 的规则禁止新增原本可加的 \(z\)，取 \(e=1\)，否则取 \(e=0\)。则\par
+\[ F-e\ge B-1,\qquad F-e<B\quad\Longrightarrow\quad x_{n-1}\notin D. \]
+\textbf{证明。}若 \(e=0\)，缩短路径的加点界给出 \(F\ge B-1\)。若末点已选，则 \(F\ge n-3d\)，当 \(d\le q\) 时已达到 \(B\)。若 \(d>q\)，则 \(B\le0\)。若 \(e=1\)，\(y,w,z\) 各自可加。当 \(d\ge q\) 时 \(F-1\ge2\ge B\)。当 \(d<q\) 时，\par
+\[ F-1\ge n-2-3d=B+q-d-2\ge B-1.\]
+若末点已选，其闭邻域至多两点，最后一个估计再提高一。\(\square\)\par
+两个基准必须区分。相对 \(\Lambda(P_{n-1})-2d\) 的盈余，在相对 \(B\) 计算时可能消失。选标记之前，必须将额外禁止与端点损失一并计入。\par
+若此时缺一，去掉 \(v\) 就可添 \(x_n\)。若坏邻禁止它，保留 \(v\) 时这一禁止已自动满足，否则计一个可识别标记。若 \(j\ge2\)，由 \(j\le n-1\) 知 \(w\) 至多是 \(x_{n-2}\)。若 \(j=1,n\ge4\)，\(x_2\) 也安全。若 \(j=1,n=3\)，\(z\) 被封，两路径的加点基准均为二。\(n=1,2\) 见补充材料 01F。\par
+\textbf{等号例。}取 \(n=10\)，两侧为 \((1,1,2,2,2),(2,2,2)\)，则 \(\mu=10\)。从 \(\{v,x_3,b_1,x_5,x_8\}\) 删 \(x_3\)，其中 \(b_1\) 是短叶。可加位置 \(x_1,x_2,x_3\) 给出 \(F=B=3\)。禁添 \(x_1\) 损失一，删 \(v\) 后可同时补 \(x_2,x_{10}\)。\par
+\newpage
+\section{容量与余下参数}
+稳定性保证坏边两端迹所取的本侧短叶互补。因此分量的重侧有固定的 \(p\) 片本侧短叶。记 \(t=r-p\)。必要时先删 \(u\)，两行 \(00,10\) 的每个补法分别送出 \(1/t,1/(t+1)\)。\(00\) 禁止新增 \(z\)。含 \(z\) 的目标预留 \(1/t\)。含 \(w\) 的目标至多有一个 \(00\) 逆像和 \(t-1\) 个 \(10\) 逆像，余量为\par
+\[ h=1-\frac1t-\frac{t-1}{t+1}=\frac{t-1}{t(t+1)}.\]
+在 \(00\) 行插入 \(w\) 后，原来的 \(y\) 排斥它，故逆像唯一。逆推 \(10\) 时，固定短叶与必补的 \(w\) 都不能删。由于禁止新增 \(z\)，若 \(00\) 目标含它，逆推时也不能删它。\par
+按第 4 节修正后计可用标记数 \(\beta\)。保留 \(v\) 的 \(01,11\) 行至少有 \(r+2-\beta,r+3-\beta\) 种补法，每种赋 \(1/(t-1)\)。再去 \(v\) 产生备用目标。\(01\) 含 \(z\) 时加双标记，赋 \(1/t\)，缺 \(z\) 时加 \(w\) 和一个标记，赋 \(h\)。\(11\) 的底集已有 \(w\)，再加双标记，赋 \(h\)。由标记数和 \(w,z\) 可逆推来源。双标记时 \(t\ge3\)，使用\par
+\[\binom{\beta}2/t\ge(\beta-3)_+/(t-1),\qquad h\binom{\beta}2\ge(\beta-4)_+/(t-1).\]
+\(01\) 缺 \(z\) 时，\(w\) 本身就是普通补法，故所缺流量至多为 \(\min(t-2,(\beta-3)_+)/(t-1)\le\beta h\)，在 \(\beta=t\) 处分段即可验证。这就给出了所需容量。短叶情形最后使用检查点第 12、17 节的两侧迹比较。\par
+\textbf{归约次序。}补充材料 03 第 1 节列出每一步所用的精确命题。先处理秩至多四、相邻中心、一边臂以及 \(n\le8\)，再处理秩五、六。接着处理 \(r_*=\lfloor\mu/2\rfloor\ge n+3\)、含奇臂或含长度大于 \(n\) 的臂。可见桥估计处理臂数 \(m\ge61\)。多项式回插与分状态估计先处理长度至少六的臂，再处理四边臂。每步只处理尚未归约的情形。余下的臂长均为二。\par
+中心相邻时，把侧多项式按未选、已选中心分成 \(U_i+H_i\)，两侧乘积须扣掉 \(H_1H_2\)。对两侧 \((2,4),(2,2)\) 各禁一片最长臂标叶，秩二计数由 37 修正为 36。若 \(n=1\)，两端的占用位应相同。\par
+\newpage
+\section{双辅助标签的桥上扫描}
+令 \(m=a+b\) 为二边臂总数，\(2\le a\le b\)。每条臂至少需一个支配点，每选一个中心至多节省一个桥支配点。取全部臂首点和桥上的最小独立支配集，可得 \(\mu=m+\lceil n/3\rceil\)。应用补充材料 03 中的真实标签、稀疏和长桥不等式后，剩余秩恰为\par
+\begin{align*}
+L&=\max\{7,\lceil2m/3\rceil+1,\lfloor 2(2m+n)/13\rfloor+1\}\le r,\\
+r&\le H=\min\{r_*,7m-1\},\quad 4\le m\le60,\quad r_*\le n+2 .
+\end{align*}
+上述约束推出 \(n\ge13\) 且 \(2n<87m\)。两侧各留一片叶，并保留真实桥端点。左旗标在缺 \(x_1\) 时代表 \(x_2\)，否则代表 \(x_3\)。右端对称。形成旗标前，在缺 \(x_1\) 时先稳定 \(x_3\to x_2\)。第 3 节的缺像论证保证相交性。对最左的保留中点 \(x_i\)，设旗标代表 \(x_f\)。要把 \(x_i\) 换成未取的旗标，删去 \(x_i\)，将 \([f+1,i-2]\) 中已选点右移一格，再添 \(x_f\)。在 \([f+2,i-1]\) 上逆移即可恢复。所移位置均已隐藏。\par
+\textbf{边际权。}令 \(A=1+2x,C=1+x\)。对大小为 \(s\) 的中心状态 \(S\)，记已选中心所接臂数为 \(d_S\)，取 \(W_S=A^{m-d_S}C^{d_S}\)。单旗标权与双旗标权为\par
+\[ V=\sum_S[x^{r-1-s}]W_SP_{n-2-s},\qquad
+J=\sum_S[x^{r-2-s}]W_SP_{n-4-s}.\]
+当可用端段长度 \(h\ge4\) 时使用 \(xP_{h-3}+x^2P_{h-4}=xP_{h-2}\)，更短时直接计数。下式中 \(G_i=mP_2\sqcup P_{n-i}\) 的路径符号表示图，\(I_k(G)\) 表示独立 \(k\) 元集数。补充材料 02B 给出初始缺失量下界 \(D\) 和同源重叠量上界 \(\bar P\)，\par
+\begin{align*}
+D&=I_{r-2}(G_6)+I_{r-3}(G_9)+I_{r-4}(G_{11}),\\
+\bar P&=\sum_S[x^{r-2-s}]W_SP_1P_{n-8-s}.
+\end{align*}
+三组互不重叠的前缀类别通过不交尾部匹配给出 \(D\)。重叠上界固定两个中点，要求两旗标均缺，再分解余下路径。比较的是两端移动前的同一个族。\par
+\newpage
+\section{局部增益与共同限额}
+固定源的中心状态、标叶位及 \(j\ge1\) 个真实桥点。删去扫描点后，至少有 \(n-s-3(j-1)\) 个可用位置，至多有 \(r\) 项禁止。在至多 \(j\) 个分量中将连续可用点配对，再为两端旗标切换留出余量，得到第二个估计。合法替换数至少为\par
+\[\beta=\max\{0,n-s-3(j-1)-r,\lceil(n-s-4(j-1)-5)/2\rceil\}.\]
+至少有 \((3-j)_+\) 个紧邻点可作专用替换。源含扫描点，故目标能确定新增的紧邻点。臂上替换固定其余桥点和两片标叶位，允许删中心。一类完成数是若干 \(1+2x\) 与 \(1+x\) 乘积的实际系数。用 \(j_+\) 表示该类的 \(j\) 上界，取 \(\pi=(3-j_+)_+\)，并在 \(H,j_+\) 处计算 \(\beta\)。对普通流率 \(z\) 和臂上流率 \(y\)，源与目标分别核对\par
+\[\pi+(\beta-\pi)_+z+\sum y\ge\gamma>1,\qquad
+j_+zW_{\rm tgt}+\sum yW_{\rm src}\le W_{\rm tgt}.\]
+类别下标与逆像计数见补充材料 02C，统一增益下界见 06。先不加限额地进行替换、正增益交换与擦除，直至只留一个中点。增长为整数且有界。在大小不变时，替换减少所用中点标签次数，擦除减少标签数。用第 8 节未调整的权重，对大小为 \(w\) 的任一当前族得到上界 \(w\le\max(M,V)\)。\par
+假设 \(w>M\)。令 \(E=V-M>0,c=\gamma/(\gamma-1)\)，\(Q=M-c(V-w)\)。要求 \(D>(c+1)E\) 且 \(2J+\bar P+(2c+1)E<V\)。第一式使两旗标初始占用量 \(a',b'\) 都不超过 \(Q\)。在实际执行之前同时测试两端的整批替换。若有 \(d'\) 个对象含双旗标，两批大小之和至多为\par
+\[w-a'-b'+d'+\bar P+2(J-d').\]
+若两端都不安全，则 \(2Q-w<2J+\bar P\)，与 \(2Q-w>V-(2c+1)E\) 矛盾。执行安全一端的替换。若该批为空，就在该端交换或擦除。交换新增 \(K\ge\gamma W\) 个对象而至多删 \(W\) 个，故 \(K\le c\Delta w\)。由此增长和补齐均保持限额。\par
+\newpage
+\section{终局比较与复现}
+终局保留两片标叶、两个前驱、两旗标及一个真实中点。对精确掩码 \(R\) 与中心状态 \(S\)，删去被禁止的代表及已选点的闭邻域。完成权为 \(\sum_S I_{r-|R|-s}(H_S(R))\)，不可行项取零。增加标签只会缩小余下的路径并 \(H_S(R)\)。对非空掩码，补充材料 02E 给出 \(\alpha(H_S(R))\ge 2(r-|R|-s)-1\)。\par
+按一条路径的第二点是否入选分解路径并。若不选，则首点自由，若选，则固定该点并删其闭邻域。孤点自由。归纳可知，所得每个布尔区间若有 \(f\) 个固定点、\(t\) 个自由点，则 \(2f+t\ge\alpha(H)\)。由二项式比较，\(2k-1\le\alpha(H)\) 时有 \(I_k(H)\ge I_{k-1}(H)\)。故精确权重随包含关系递减。未使用的空迹权取为至少等于最大单迹权。\par
+在整个布尔格上将支撑一次扩为极大相交族。对其示性函数 \(g\) 和固定次序，Chang、Liu、Liu 的命题 5.3 给出和为一的非负系数 \(\lambda_i=4\sum_{\varnothing\ne A,\ \max A=i}\widehat g(A)^2\)。对每个非负递减权，族权均不超过以这组系数形成的星权凸组合。由此得到未调整上界。\par
+以 \((a,b,n,r)=(2,5,19,7)\) 为例，得到 \(M=394984,\ V=397018\) 和 \(E=2034\)。在十三种可能的保留位置中，受检单迹权差的最小值为 \(56160\)。其他参数要使用相应的界或重新计算各个位置。\par
+公共真实标签给出 \(w\le M\)。若 \(w>M\)，公共旗标违反限额。否则两个旗标单迹均未使用。对每个旗标 \(p\) 和其他位 \(b\)，余量检查为 \(W(\{p\})-W(\{p,b\})\ge E\)。只将两个旗标单迹各减 \(E\)，则仍非负、递减，且原支撑权不变。两旗标星权降为 \(M\)，真实星权不变。对调整后的总权应用同一不等式即得 \(w\le M\)，矛盾。\(\square\)\par
+\textbf{有限计算。}剩余范围按反射归并后有 1,461,264 个形状、29,609,602 个形状与秩的组合。宽扫描处理 29,604,442 项。其余 5,160 项分布于 1,884 个区间，由 1,886 行见证覆盖。计算结论所依赖的范围检查、实际逆像和余量测试均见补充材料。\par
+\newpage
+\section*{证明附件与参考文献}
+两种语言版本共用公式与证明结构。随文 ZIP 包括下列证明材料，编号对应 manuscript 目录内的文件。\par
+\begin{description}
+\item[01, 04] 真实对象交换、臂上替换、逆向恢复与合并缺额引理。另见证据目录下修订版检查点第 17 节。
+\item[02, 06] 前缀匹配、重叠上界、Hall 不等式、端点截取、单迹余量和向外舍入。
+\item[03, 05] 秩与树形的有序归约、分支证明索引、系数检查与文献范围。
+\item[复现] 验证记录区分既有证书检查器和独立重算。固定秩分支只在满足原定理条件时使用 Zhang 的普通等势集族结论，并单独处理例外族。
+\end{description}
+\textbf{相关工作。}Hurlbert 与 Kamat 研究星中心的位置，Frankl 与 Hurlbert 给出稀疏情形的充分范围，Eriksson 研究一类特定桥接树。本文讨论所述树类在每个合法秩下的任意相交族。本文不作首发性声明。\par
+\begingroup\small\raggedright
+\begin{enumerate}
+\item F. Holroyd and J. Talbot. Graphs with the Erd\H{o}s--Ko--Rado property. \href{https://arxiv.org/abs/math/0307073}{arXiv:math/0307073}.
+\item G. Hurlbert and V. Kamat. On intersecting families of independent sets in trees. \href{https://arxiv.org/abs/1610.08153v3}{arXiv:1610.08153v3}, \S3.
+\item P. Frankl and G. Hurlbert. On the Holroyd--Talbot conjecture for sparse graphs. \href{https://arxiv.org/abs/2207.01661v3}{arXiv:2207.01661v3}.
+\item F. Chang, H. Liu and M. Liu. A proof of Chv\'atal's conjecture via a sharp correlation inequality. \href{https://arxiv.org/abs/2609.19123v1}{arXiv:2609.19123v1}, Proposition 5.3.
+\item H. Zhang. Large maximal intersecting families with covering number three. \href{https://arxiv.org/abs/2611.00149v1}{arXiv:2611.00149v1}, Theorem 1.3.
+\item L. Eriksson. Casorati--Sharkovskii spider dominance and bridged phase transitions around the Holroyd--Talbot intersecting barrier. \href{https://airr.science/papers/ARR-2026-1S7684MS208AVTNJ/versions/v1/}{AIRR, version 1}, \S3.
+\end{enumerate}
+\endgroup
+\small 研究预印本。使用 AI 工具辅助探索、撰稿与复核。未经同行评审或形式化验证。正文与文档采用 CC BY 4.0 许可，代码采用 MIT 许可。\par
+\end{document}

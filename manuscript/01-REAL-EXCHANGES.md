@@ -52,3 +52,27 @@ There is at most one \(00\) inverse in the latter kind (the new vertex was \(w\)
 Drop the far hub for the backup arcs. For \(01\) with \(z\), insert two detected marks, using the \(1/t\) reserve. For \(01\) without \(z\), insert \(w\) and one detected mark, using \(h\). For \(11\) the base already contains \(w\); insert two detected marks and use \(h\). Reconstruction distinguishes the latter two lanes by the number of detected far-side marks and the first lane by \(z\). These cover the shortfalls: the two-mark bounds use \(\binom{\beta}2/t\ge(\beta-3)_+/(t-1)\), and \(h(t-1)\ge1/3\) for the \(11\) case \(t\ge3\), with \(\binom{\beta}2\ge3(\beta-4)_+\). In the single-mark lane \(t\ge2\) and the ordinary row has at least one fill (use \(w\)); the required mass is at most \(\min((t-2)/(t-1),(\beta-3)_+/(t-1))\). If \(\beta\ge t+1\) the first is at most \(\beta h\); if \(\beta\le t\), the second is at most \(\beta h\), by \(\beta(3t-1)\le3t(t+1)\).
 
 This section states the capacity side explicitly. For independent review of the remaining geometric subclaims, use the pinned CHECKPOINT §§14,16: actual local slide and weight maps, the addability bonus in the arm, and the exit to the same-side preferred-leaf or short-leaf board. Adjacent hubs have no \(11\) state and use the separate endpoint proof in §14. If any of these geometric inputs fail in a boundary case, the downstream bridge proof applies only conditionally; the flow arithmetic alone does not establish them.
+
+
+## F. Erasing the actual bridge when a one-edge arm exists
+
+This is the corrected §17 of CHECKPOINT. Orient the tree with a short leaf at \(u\). Erase \(x_j\) from left to right after the reduction in §E. The shift to each missing short leaf is injective. If \(u\) is absent exchange \(x_j\) for that leaf. Otherwise \(j\ge2\); delete \(u,x_j\), move the selected points of \([2,j-2]\) one step to the left, and insert both \(x_{j-1}\) and the leaf. The shifted points have no remaining label. The presence of \(x_{j-1}\) distinguishes the second case. As in §E, the chosen heavy part has a fixed short-leaf subset.
+
+Take \(y=x_j\). For \(j\ge2\) use \(w=x_{j-1}\) and \(z=x_{j-2}\), omitting \(z\) for \(j=2\). For \(j=1,n\ge3\) take \(w=x_2,z=x_3\). The latter \(w\) is still labelled but neither a source nor its bad neighbour can use it. On an unshortened bridge the three-point bonus works as in §E. The case retaining \(v\) needs the following sharper accounting.
+
+**Combined deficit.** Suppose \(n\ge3\). Denote by \(D\) the held bridge set on \(P_{n-1}\) after deleting \(y\) (in state \(11\), also deleting \(u\), sliding and inserting \(w\)). Put \(d=|D|,q=\lfloor n/3\rfloor,B=n-q-2d\). Before charging forbidden labels, let \(F\) count individually addable bridge points. Set \(e=1\) only for state \(01\) if \(z\) exists, is absent and could be added, and zero otherwise. Then
+\[
+ F-e\ge B-1,\qquad F-e<B\ \Longrightarrow\ x_{n-1}\notin D.
+\]
+When \(e=0\), apply §A to the shorter path. If its last point is occupied then \(F\ge n-3d\), since at least one closed neighbourhood has size at most two. This reaches \(B\) for \(d\le q\), and \(B\le0\) otherwise. When \(e=1\), each of \(z,w,y\) is addable separately. For \(d\ge q\), \(F-1\ge2\ge B\). For \(d<q\),
+\[
+ F-1\ge n-2-3d=B+q-d-2\ge B-1.
+\]
+If the last point is occupied this lower bound rises by one. This proves both conclusions.
+
+Count the deficit **after** the additional prohibition. If it occurs, dropping \(v\) frees \(x_n\). When the bad neighbour contains that label, its prohibition was automatic while retaining \(v\), saving one subtraction. Otherwise count \(x_n\) in \(\beta\). The base lacked it, so it is recognizable. Since \(j\le n-1\) when \(v\) is retained, \(w\) for \(j\ge2\) lies at or before \(x_{n-2}\). For \(j=1,n\ge4\) it is also nonadjacent to \(x_n\). For \(j=1,n=3\), \(z\) was blocked and \(\Lambda(P_2)=\Lambda(P_3)\). An occupied \(z=x_{n-1}\) rules out a deficit by the lemma. The two ordinary floors \(r+2-\beta,r+3-\beta\) and the three backup capacities of §E now apply. In the \(01\) row without \(z\), the backup inserts \(w\) and one mark. The two other backup rows use two marks and are distinguished by \(z,w\).
+
+For \(j=1,n=2\) keep \(w=x_2\) out of the mark count. A no-hub target with \(w\) has at most one ordinary inverse, leaving \(1-1/t\). Retaining \(v\) gives at least \(r+1-\beta\) choices, counting only arm marks. For \(\beta\le1\) this suffices. Otherwise dropping \(v\) and inserting \(w\) with one arm mark supplies \(\beta(1-1/t)\ge1\). For \(n=1\) both hubs are absent from any source containing \(y\). Finish by the short-leaf comparison of CHECKPOINT §17.
+
+For a boundary check take \(n=10\), arm lengths \((1,1,2,2,2)\) and \((2,2,2)\), and \(r=5\). The six two-edge arms, one vertex among \(u\) and its short leaves, and three bridge vertices to dominate \(x_2,\ldots,x_9\) give \(\mu\ge10\). Take \(u,x_3,x_6,x_9\), the three left two-edge leaves and three right parents for equality. From \(\{v,x_3,b_1,x_5,x_8\}\) remove \(x_3\), where \(b_1\) is a short leaf. Exactly \(x_1,x_2,x_3\) are addable on the shortened bridge. Thus \(F=B=3\) and excluding \(x_1\) costs one. Dropping \(v\) permits \(x_2,x_{10}\) together. This test is reproduced by replay/check-bridge.py.
+
